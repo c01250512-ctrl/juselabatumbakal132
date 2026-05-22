@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ayielah labs u</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at top,#4b6994,#24344d 70%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Cormorant Garamond', serif;
+    position:relative;
+}
+
+/* ✨ SPARKLES */
+.sparkle{
+    position:absolute;
+    pointer-events:none;
+    animation:float linear infinite;
+    text-shadow:0 0 10px rgba(255,192,203,0.6);
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* 💗 HEARTS */
+.heart{
+    position:absolute;
+    bottom:0;
+    font-size:18px;
+    animation:rise 4s linear forwards;
+    pointer-events:none;
+    opacity:0.9;
+}
+
+@keyframes rise{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh) scale(1.8);
+        opacity:0;
+    }
+}
+
+.letter-wrapper{
+    width:760px;
+    height:470px;
+    position:relative;
+}
+
+.envelope{
+    width:100%;
+    height:100%;
+    background:#f7f4ef;
+    border-radius:14px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+    overflow:hidden;
+}
+
+.letter{
+    position:absolute;
+    left:50%;
+    top:30px;
+    transform:translateX(-50%);
+    width:92%;
+    height:88%;
+    border-radius:10px;
+    padding:40px;
+}
+
+.letter::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,253,251,0.78);
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    padding:60px;
+    opacity:0;
+    pointer-events:none;
+    transition:0.8s ease;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:2;
+}
+
+.slide.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.title{
+    font-family:'Great Vibes', cursive;
+    font-size:64px;
+    color:#5b78a5;
+}
+
+.message{
+    max-width:520px;
+    margin-top:20px;
+    font-size:22px;
+    line-height:1.7;
+    color:#4a4a4a;
+}
+
+.long{
+    font-size:20px;
+}
+
+.next{
+    position:absolute;
+    bottom:30px;
+    right:35px;
+    border:none;
+    background:#6989b7;
+    color:white;
+    padding:12px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:15px;
+    font-family:'Cormorant Garamond', serif;
+    z-index:999;
+    transition:0.3s;
+}
+
+.next:hover{
+    transform:scale(1.05);
+}
+
+/* 🎧 SONG */
+.song-box{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* ✨ SPARKLES */
+for(let i=0;i<60;i++){
+
+    const s=document.createElement("div");
+    s.className="sparkle";
+
+    const symbols=["✦","♡","✧","✿","⋆","❀"];
+    s.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+    s.style.left=Math.random()*100+"vw";
+    s.style.fontSize=(Math.random()*14+10)+"px";
+    s.style.animationDuration=(Math.random()*6+6)+"s";
+    s.style.animationDelay=Math.random()*6+"s";
+    s.style.color=Math.random()>0.5 ? "#ffd1dc" : "#ffffff";
+
+    document.body.appendChild(s);
+}
+
+/* 💗 HEARTS */
+function spawnHearts(){
+
+    const emojis=["♡","💗","💖","💘"];
+
+    for(let i=0;i<25;i++){
+
+        const h=document.createElement("div");
+        h.className="heart";
+
+        h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(Math.random()*20+10)+"px";
+        h.style.animationDuration=(Math.random()*2+3)+"s";
+
+        document.body.appendChild(h);
+
+        setTimeout(()=>{
+            h.remove();
+        },5000);
+    }
+}
+</script>
+
+<div class="letter-wrapper" id="wrapper">
+<div class="envelope">
+<div class="letter">
+
+<!-- 1 -->
+<div class="slide active">
+<div class="title">hi, happy monthsary.</div>
+<button class="next" onclick="nextSlide()">salamat</button>
+</div>
+
+<!-- 2 -->
+<div class="slide">
+<div class="title">happy monthsary</div>
+
+<div class="message">
+hi sa baby ko at sa kung sino man na pababasahin niya nito, hello po ♡  
+tenks sa lahat, AS IN, LAHAT.  
+kasi if it weren't for you, siguro tulog lang ako lagi at walang dahilan para ma-ragebait nang todo. nakakainis ka pero in a good way ♡
+</div>
+
+<button class="next" onclick="nextSlide()">ay wow graveh!</button>
+</div>
+
+<!-- 3 -->
+<div class="slide">
+<div class="title">elow, ito na serious na</div>
+
+<div class="message long">
+actuallyyyyyyyyy, wala talaga akong sasabihin hahaha siguro alam mo naman na mga gusto ko sabihin BUT I don’t think you realize how you make me feel since you came :)
+
+before you, everything was just… normal. now, almost every little thing reminds me of you 😞
+
+and there are times where I randomly stop and think “grabe, I’m really loved by this person.” and it makes me emotional EVERY. SINGLE. TIME.
+
+because loving you never felt heavy.
+
+and just in case life gets hard, remember there is someone out here who loves every single part of you deeply ♡
+</div>
+
+<button class="next" onclick="nextSlide()">oke</button>
+</div>
+
+<!-- 4 -->
+<div class="slide">
+<div class="title">and also...</div>
+
+<div class="message long">
+thank you for staying and being patient with me even when I’m so difficult.  
+and for always understanding me when I struggle to even explain myself.
+
+and if there’s one thing I will never get tired of doing, it’s choosing you — even on bad days, even during misunderstandings, even when life gets messy.
+</div>
+
+<button class="next" onclick="nextSlide()">oke</button>
+</div>
+
+<!-- 6 UPDATED LOVE SLIDE -->
+<div class="slide">
+<div class="title">one thing's for sure...</div>
+
+<div class="message long">
+I love you.  
+
+in the softest way,  
+in the loudest way,  
+in the most genuine way possible :')
+</div>
+
+<button class="next" onclick="nextSlide()">sanaol</button>
+</div>
+
+<!-- 7 SONG -->
+<div class="slide">
+<div class="title">some songs are meant for one person only.</div>
+
+<div class="message">
+and this one's yours 😳😬🫰🏼
+</div>
+
+<div class="song-box">
+
+<iframe
+style="border-radius:12px;"
+src="https://open.spotify.com/embed/track/4179FSxWNhqupr6nRwJYkm?utm_source=generator"
+width="320"
+height="80"
+frameBorder="0"
+allowfullscreen=""
+allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+</div>
+
+<button class="next" onclick="nextSlide()">oke</button>
+</div>
+
+<!-- 8 -->
+<div class="slide">
+<div class="title">sooooo..puhlease</div>
+
+<div class="message">
+stay with me a little longer, okay?  
+i love you :p 
+</div>
+
+<button class="next" onclick="closeLetter()">ok cote</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+const slides=document.querySelectorAll(".slide");
+let current=0;
+
+function nextSlide(){
+
+    slides[current].classList.remove("active");
+
+    if(current < slides.length - 1){
+        current++;
+        slides[current].classList.add("active");
+        spawnHearts();
+    }
+}
+
+function closeLetter(){
+
+    spawnHearts();
+
+    setTimeout(()=>{
+
+        document.getElementById("wrapper").style.opacity="0";
+        document.getElementById("wrapper").style.transform="scale(0.95)";
+        document.getElementById("wrapper").style.transition="1.2s ease";
+
+    },500);
+}
+</script>
+
+</body>
+</html>
